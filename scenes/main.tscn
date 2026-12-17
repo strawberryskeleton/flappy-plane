@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://610o0gripu73"]
+
+[ext_resource type="Texture2D" uid="uid://c5f1k28mamoem" path="res://assets/bg.png" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://2cy303u3ej1p" path="res://scenes/main.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://b0qdrd27b01c3" path="res://scenes/plane.tscn" id="3_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://ca5lq4n2yd635" path="res://scenes/ground.tscn" id="4_jyhfs"]
+
+[node name="Main" type="Node" unique_id=1780509673]
+script = ExtResource("1_sugp2")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1697918567]
+
+[node name="Bg" type="Sprite2D" parent="." unique_id=82274102]
+position = Vector2(474, 513)
+texture = ExtResource("1_o5qli")
+
+[node name="Plane" parent="." unique_id=874780221 instance=ExtResource("3_jyhfs")]
+
+[node name="Ground" parent="." unique_id=1659067427 instance=ExtResource("4_jyhfs")]
