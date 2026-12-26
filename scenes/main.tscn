@@ -2,18 +2,42 @@
 
 [ext_resource type="Texture2D" uid="uid://c5f1k28mamoem" path="res://assets/bg.png" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://2cy303u3ej1p" path="res://scenes/main.gd" id="1_sugp2"]
+[ext_resource type="PackedScene" uid="uid://hiix3oxtqi3i" path="res://scenes/pipe.tscn" id="2_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://b0qdrd27b01c3" path="res://scenes/plane.tscn" id="3_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://ca5lq4n2yd635" path="res://scenes/ground.tscn" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://djtkujgs851" path="res://game_over.tscn" id="6_tefeu"]
 
 [node name="Main" type="Node" unique_id=1780509673]
 script = ExtResource("1_sugp2")
+pipe_scene = ExtResource("2_tbgi4")
 
-[node name="Background" type="Sprite2D" parent="." unique_id=1697918567]
-
-[node name="Bg" type="Sprite2D" parent="." unique_id=82274102]
+[node name="Background" type="Sprite2D" parent="." unique_id=82274102]
 position = Vector2(474, 513)
 texture = ExtResource("1_o5qli")
 
 [node name="Plane" parent="." unique_id=874780221 instance=ExtResource("3_jyhfs")]
 
 [node name="Ground" parent="." unique_id=1659067427 instance=ExtResource("4_jyhfs")]
+position = Vector2(1, -19)
+
+[node name="PipeTimer" type="Timer" parent="." unique_id=793751898]
+wait_time = 1.5
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=480895641]
+z_index = 100
+z_as_relative = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -34.5
+offset_right = 34.5
+offset_bottom = 23.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 40
+text = "SCORE: 0"
+
+[node name="GameOver" parent="." unique_id=429607965 instance=ExtResource("6_tefeu")]
+
+[connection signal="hit" from="Ground" to="." method="_on_ground_hit"]
+[connection signal="timeout" from="PipeTimer" to="." method="_on_pipe_timer_timeout"]
+[connection signal="restart" from="GameOver" to="." method="_on_game_over_restart"]

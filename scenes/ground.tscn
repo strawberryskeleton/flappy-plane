@@ -4,17 +4,18 @@
 [ext_resource type="Texture2D" uid="uid://bf70hu13ig6g8" path="res://assets/ground.png" id="2_lmksl"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uj04i"]
-size = Vector2(1537, 267)
+size = Vector2(1709.25, 267)
 
 [node name="Ground" type="Area2D" unique_id=1659067427]
 script = ExtResource("1_mi8v4")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1526314906]
-position = Vector2(475, 905)
+position = Vector2(855.4999, 910)
+scale = Vector2(1.1152343, 1)
 texture = ExtResource("2_lmksl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=321183545]
-position = Vector2(476, 904)
+position = Vector2(855.6249, 913)
 shape = SubResource("RectangleShape2D_uj04i")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
